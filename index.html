@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>謎解きサンタ 第1問</title>
+  <title>サンタの挑戦状</title>
   <style>
     :root {
       --bg-green: #0f3b2c;
@@ -83,28 +83,28 @@
       margin-bottom: 12px;
     }
 
-    /* △：黒く太い枠線・角丸なしの正方形テキストボックス */
     .square-input {
       width: 185px;
       aspect-ratio: 1 / 1;
-      border-radius: 0;
-      border: 5px solid #111111;
+      border-radius: 18px;
+      border: 3px solid var(--gold);
       background: #ffffff;
-      color: #111111;
+      color: var(--text-dark);
       font-size: 1.45rem;
-      font-weight: 800;
+      font-weight: 700;
       text-align: center;
       padding: 18px;
       display: block;
       margin: 0 auto 18px;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+      box-shadow: inset 0 2px 8px rgba(15, 59, 44, 0.08), 0 4px 14px rgba(212, 175, 55, 0.22);
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .square-input:focus {
-      border-color: #000000;
-      box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.2);
+      border-color: var(--bg-green);
+      box-shadow: 0 0 0 4px rgba(15, 59, 44, 0.14);
+      transform: scale(1.02);
     }
 
     .btn {
@@ -143,24 +143,10 @@
       display: block;
     }
 
-    .clear-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--red);
-      margin: 6px 0 8px;
-    }
-
-    .result-text {
-      font-size: 0.94rem;
-      line-height: 1.6;
-      margin: 0 0 14px;
-    }
-
     .next-photo-wrap {
       border-radius: 14px;
       overflow: hidden;
       border: 2px solid var(--gold);
-      margin-bottom: 14px;
       background: #f3f0e6;
     }
 
@@ -168,14 +154,6 @@
       display: block;
       width: 100%;
       height: auto;
-    }
-
-    .sub-link {
-      display: inline-block;
-      color: var(--bg-green);
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-decoration: underline;
     }
 
     @keyframes fadeIn {
@@ -187,11 +165,11 @@
 <body>
   <main class="card">
     <div id="quiz-section">
-      <div class="badge">NAZOTOKI SANTA 2026</div>
-      <h1>第1問：△の謎</h1>
+      <div class="badge">SANTA CHALLENGE</div>
+      <h1>サンタの挑戦状</h1>
 
       <div class="quiz-image-wrap">
-        <img id="quiz-image" src="" alt="第1問の問題画像">
+        <img id="quiz-image" src="" alt="問題画像">
       </div>
 
       <p class="answer-label">答えを入力しよう</p>
@@ -210,18 +188,9 @@
     </div>
 
     <div id="result-section" class="result-section">
-      <div class="badge">STAGE 1 CLEAR!</div>
-      <div class="clear-title">正解！ △＝「Touch」</div>
-      <p class="result-text">
-        次は下の写真の場所を調べてみよう。<br>
-        2問目のQRコードが見つかるよ！
-      </p>
-
       <div class="next-photo-wrap">
         <img id="next-image" src="" alt="次の場所の写真">
       </div>
-
-      <a id="next-link" class="sub-link" href="" target="_blank" rel="noopener noreferrer">写真を大きく開く</a>
     </div>
   </main>
 
@@ -230,18 +199,10 @@
     const QUIZ_IMAGE_URL = "./images/q1.jpg";
     const CORRECT_ANSWERS = ["タッチ", "Touch", "touch"];
     const NEXT_LOCATION_IMAGE_URL = "./images/next1.jpg";
-    const NEXT_LOCATION_LINK_URL = "";
     // =================================
 
     document.getElementById("quiz-image").src = QUIZ_IMAGE_URL;
     document.getElementById("next-image").src = NEXT_LOCATION_IMAGE_URL;
-
-    const nextLink = document.getElementById("next-link");
-    if (NEXT_LOCATION_LINK_URL) {
-      nextLink.href = NEXT_LOCATION_LINK_URL;
-    } else {
-      nextLink.style.display = "none";
-    }
 
     document.getElementById("answer-form").addEventListener("submit", (e) => {
       e.preventDefault();

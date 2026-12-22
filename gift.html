@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>メリークリスマス！</title>
+  <style>
+    :root {
+      --bg-green: #0f3b2c;
+      --bg-green-dark: #09241b;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --cream: #fffdf5;
+      --red: #b22222;
+      --text-dark: #1f2924;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #1b6048 0%, var(--bg-green) 55%, var(--bg-green-dark) 100%);
+      color: var(--cream);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 44px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 253, 245, 0.98);
+      color: var(--text-dark);
+      border: 3px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 18px 28px;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42);
+      text-align: center;
+      animation: popIn 0.45s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      color: var(--bg-green);
+    }
+
+    .message {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      margin: 0 0 18px;
+      color: #2c3832;
+    }
+
+    .photo-wrap {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 22px rgba(15, 59, 44, 0.18);
+      margin-bottom: 18px;
+      background: #f3f0e6;
+    }
+
+    .photo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--bg-green);
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">MERRY CHRISTMAS!</div>
+    <h1>プレゼントを見つけよう！</h1>
+    <p class="message">
+      すべての謎を解いたね。<br>
+      サンタからのプレゼントは<br>
+      <strong>この写真の場所</strong>にあるよ！
+    </p>
+
+    <div class="photo-wrap">
+      <img id="gift-image" src="" alt="プレゼントの隠し場所">
+    </div>
+
+    <div class="footer-note">
+      メリークリスマス！ サンタより
+    </div>
+  </main>
+
+  <script>
+    // ===== ここを書き換えて調整 =====
+    const GIFT_IMAGE_URL = "./images/gift.jpg";
+    // =================================
+
+    document.getElementById("gift-image").src = GIFT_IMAGE_URL;
+  </script>
+</body>
+</html>

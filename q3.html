@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サンタの挑戦状</title>
+  <style>
+    :root {
+      --bg-green: #0f3b2c;
+      --bg-green-dark: #09241b;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --cream: #fffdf5;
+      --red: #b22222;
+      --text-dark: #1f2924;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #17543f 0%, var(--bg-green) 55%, var(--bg-green-dark) 100%);
+      color: var(--cream);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 16px 40px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 253, 245, 0.97);
+      color: var(--text-dark);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 18px 26px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--bg-green);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--bg-green);
+    }
+
+    .quiz-image-wrap {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: #f3f0e6;
+      margin-bottom: 18px;
+    }
+
+    .quiz-image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .answer-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--bg-green);
+      margin-bottom: 8px;
+    }
+
+    .star-input-wrap {
+      position: relative;
+      width: 220px;
+      height: 210px;
+      margin: 0 auto 18px;
+      filter: drop-shadow(0 6px 14px rgba(212, 175, 55, 0.28));
+    }
+
+    .star-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .star-polygon {
+      fill: #ffffff;
+      stroke: var(--gold);
+      stroke-width: 3;
+      stroke-linejoin: round;
+      transition: stroke 0.2s ease, fill 0.2s ease;
+    }
+
+    .star-input-wrap:focus-within .star-polygon {
+      stroke: var(--bg-green);
+      fill: #fffef9;
+    }
+
+    .star-input {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 118px;
+      height: 46px;
+      border: none;
+      background: transparent;
+      color: var(--text-dark);
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      padding: 0;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 260px;
+      background: linear-gradient(135deg, #c9a227, #e4c766);
+      color: #162e24;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 59, 44, 0.22);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .error-msg {
+      color: var(--red);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 12px;
+      min-height: 1.2em;
+    }
+
+    .result-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .result-section.show {
+      display: block;
+    }
+
+    .summary-box {
+      background: var(--bg-green);
+      color: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 12px;
+      margin-bottom: 14px;
+    }
+
+    .summary-words {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
+    }
+
+    .next-photo-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: #f3f0e6;
+    }
+
+    .next-photo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="quiz-section">
+      <div class="badge">SANTA CHALLENGE</div>
+      <h1>サンタの挑戦状</h1>
+
+      <div class="quiz-image-wrap">
+        <img id="quiz-image" src="" alt="問題画像">
+      </div>
+
+      <p class="answer-label">答えを入力しよう</p>
+      <form id="answer-form" autocomplete="off">
+        <div class="star-input-wrap">
+          <svg class="star-svg" viewBox="0 0 100 95" aria-hidden="true">
+            <polygon
+              class="star-polygon"
+              points="50,4 64,34 96,38 72,60 79,91 50,75 21,91 28,60 4,38 36,34"
+            />
+          </svg>
+          <input
+            id="answer-input"
+            class="star-input"
+            type="text"
+            placeholder="？"
+            inputmode="text"
+            required
+          >
+        </div>
+        <button type="submit" class="btn">送信する</button>
+      </form>
+      <div id="error-msg" class="error-msg"></div>
+    </div>
+
+    <div id="result-section" class="result-section">
+      <div class="summary-box">
+        <div class="summary-words">Touch SMART PHONE</div>
+      </div>
+
+      <div class="next-photo-wrap" id="next-photo-container">
+        <img id="next-image" src="" alt="カードの案内写真">
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ===== ここを書き換えて調整 =====
+    const QUIZ_IMAGE_URL = "./images/q3.jpg";
+    const CORRECT_ANSWERS = ["PHONE", "phone", "Phone", "フォン", "ふぉん"];
+    const NEXT_LOCATION_IMAGE_URL = "./images/next3.jpg"; // 写真不要なら "" にすると枠ごと非表示
+    // =================================
+
+    document.getElementById("quiz-image").src = QUIZ_IMAGE_URL;
+
+    const nextImg = document.getElementById("next-image");
+    const nextContainer = document.getElementById("next-photo-container");
+    if (NEXT_LOCATION_IMAGE_URL) {
+      nextImg.src = NEXT_LOCATION_IMAGE_URL;
+    } else {
+      nextContainer.style.display = "none";
+    }
+
+    document.getElementById("answer-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = document.getElementById("answer-input").value.trim();
+      const normalized = raw.replace(/\s+/g, "").toLowerCase();
+      const isCorrect = CORRECT_ANSWERS.some(
+        (ans) => ans.replace(/\s+/g, "").toLowerCase() === normalized
+      );
+
+      const errorMsg = document.getElementById("error-msg");
+      if (isCorrect) {
+        errorMsg.textContent = "";
+        document.getElementById("quiz-section").style.display = "none";
+        document.getElementById("result-section").classList.add("show");
+      } else {
+        errorMsg.textContent = "おしい！もう一度よく考えてみてね。";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サンタの挑戦状</title>
+  <style>
+    :root {
+      --bg-green: #0f3b2c;
+      --bg-green-dark: #09241b;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --cream: #fffdf5;
+      --red: #b22222;
+      --text-dark: #1f2924;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #17543f 0%, var(--bg-green) 55%, var(--bg-green-dark) 100%);
+      color: var(--cream);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 16px 40px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 253, 245, 0.97);
+      color: var(--text-dark);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 18px 26px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--bg-green);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--bg-green);
+    }
+
+    .quiz-image-wrap {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: #f3f0e6;
+      margin-bottom: 20px;
+    }
+
+    .quiz-image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .answer-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--bg-green);
+      margin-bottom: 12px;
+    }
+
+    .circle-input {
+      width: 185px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: #ffffff;
+      color: var(--text-dark);
+      font-size: 1.45rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 24px;
+      display: block;
+      margin: 0 auto 18px;
+      box-shadow: inset 0 2px 8px rgba(15, 59, 44, 0.08), 0 4px 14px rgba(212, 175, 55, 0.22);
+      outline: none;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .circle-input:focus {
+      border-color: var(--bg-green);
+      box-shadow: 0 0 0 4px rgba(15, 59, 44, 0.14);
+      transform: scale(1.02);
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 260px;
+      background: linear-gradient(135deg, #c9a227, #e4c766);
+      color: #162e24;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 59, 44, 0.22);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .error-msg {
+      color: var(--red);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 12px;
+      min-height: 1.2em;
+    }
+
+    .result-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .result-section.show {
+      display: block;
+    }
+
+    .next-photo-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: #f3f0e6;
+    }
+
+    .next-photo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="quiz-section">
+      <div class="badge">SANTA CHALLENGE</div>
+      <h1>サンタの挑戦状</h1>
+
+      <div class="quiz-image-wrap">
+        <img id="quiz-image" src="" alt="問題画像">
+      </div>
+
+      <p class="answer-label">答えを入力しよう</p>
+      <form id="answer-form" autocomplete="off">
+        <input
+          id="answer-input"
+          class="circle-input"
+          type="text"
+          placeholder="？"
+          inputmode="text"
+          required
+        >
+        <button type="submit" class="btn">送信する</button>
+      </form>
+      <div id="error-msg" class="error-msg"></div>
+    </div>
+
+    <div id="result-section" class="result-section">
+      <div class="next-photo-wrap">
+        <img id="next-image" src="" alt="次の場所の写真">
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ===== ここを書き換えて調整 =====
+    const QUIZ_IMAGE_URL = "./images/q2.jpg";
+    const CORRECT_ANSWERS = ["SMART", "smart", "Smart", "スマート"];
+    const NEXT_LOCATION_IMAGE_URL = "./images/next2.jpg";
+    // =================================
+
+    document.getElementById("quiz-image").src = QUIZ_IMAGE_URL;
+    document.getElementById("next-image").src = NEXT_LOCATION_IMAGE_URL;
+
+    document.getElementById("answer-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = document.getElementById("answer-input").value.trim();
+      const normalized = raw.replace(/\s+/g, "").toLowerCase();
+      const isCorrect = CORRECT_ANSWERS.some(
+        (ans) => ans.replace(/\s+/g, "").toLowerCase() === normalized
+      );
+
+      const errorMsg = document.getElementById("error-msg");
+      if (isCorrect) {
+        errorMsg.textContent = "";
+        document.getElementById("quiz-section").style.display = "none";
+        document.getElementById("result-section").classList.add("show");
+      } else {
+        errorMsg.textContent = "おしい！もう一度よく考えてみてね。";
+      }
+    });
+  </script>
+</body>
+</html>

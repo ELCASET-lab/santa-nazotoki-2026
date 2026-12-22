@@ -58,7 +58,10 @@
     h1 {
       margin: 0 0 14px;
       font-size: 1.35rem;
-      color: var(--bg-green);
+      background: var(--bg-green);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
     }
 
     .quiz-image-wrap {
@@ -74,13 +77,6 @@
       display: block;
       width: 100%;
       height: auto;
-    }
-
-    .answer-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--bg-green);
-      margin-bottom: 12px;
     }
 
     .square-input {
@@ -165,14 +161,13 @@
 <body>
   <main class="card">
     <div id="quiz-section">
-      <div class="badge">SANTA CHALLENGE</div>
+      <div class="badge">CHRISTMAS MYSTERY</div>
       <h1>サンタの挑戦状</h1>
 
       <div class="quiz-image-wrap">
         <img id="quiz-image" src="" alt="問題画像">
       </div>
 
-      <p class="answer-label">答えを入力しよう</p>
       <form id="answer-form" autocomplete="off">
         <input
           id="answer-input"

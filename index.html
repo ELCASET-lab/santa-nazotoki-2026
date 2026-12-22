@@ -117,4 +117,156 @@
           <img
             id="quiz-image"
             src=""
-            alt
+            alt="謎の問題画像"
+            class="w-full h-auto block object-cover"
+          />
+        </div>
+      </div>
+
+      <!-- 3. 回答入力エリア（正方形のテキストボックス）＆ 4. 送信ボタン -->
+      <form id="answer-form" class="w-full flex flex-col items-center gap-4 pt-1" novalidate>
+        <label for="answer-input" class="text-xs font-medium text-pine-800/80 tracking-wide">
+          こたえを入力してね
+        </label>
+
+        <!-- 正方形の入力ボックス -->
+        <div id="input-wrapper" class="relative flex items-center justify-center">
+          <input
+            id="answer-input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            placeholder="？"
+            aria-label="謎の答え"
+            class="square-input rounded-2xl bg-white border-2 border-gold-500/60 focus:border-gold-600 focus:ring-4 focus:ring-gold-400/25 outline-none text-center text-2xl sm:text-3xl font-bold text-pine-900 placeholder:text-cream-200 shadow-md transition-all duration-200"
+          />
+        </div>
+
+        <!-- 送信ボタン -->
+        <button
+          id="submit-btn"
+          type="submit"
+          class="w-full max-w-[260px] py-3.5 px-6 rounded-full bg-gradient-to-b from-berry-600 to-berry-700 hover:from-berry-600 hover:to-berry-600 active:scale-[0.98] text-cream-50 font-bold text-base tracking-widest shadow-lg border border-gold-400/40 transition-all duration-150 cursor-pointer"
+        >
+          送信する
+        </button>
+      </form>
+
+      <!-- 5. 判定結果表示エリア -->
+      <div id="result-area" class="w-full hidden" aria-live="polite">
+        <!-- 不正解メッセージ -->
+        <div
+          id="error-box"
+          class="hidden w-full rounded-2xl bg-berry-600/10 border border-berry-600/30 p-4 text-center"
+        >
+          <p class="text-sm font-semibold text-berry-700">
+            ちがうみたい…もういちど考えてみよう！
+          </p>
+        </div>
+
+        <!-- 正解エリア -->
+        <div
+          id="success-box"
+          class="hidden w-full rounded-2xl bg-pine-800 text-cream-50 p-5 border border-gold-400/50 shadow-inner flex flex-col items-center gap-4 text-center"
+        >
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-400 text-xs font-bold tracking-widest">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+            </svg>
+            <span>CLEAR!</span>
+          </div>
+
+          <!-- 次の場所の写真 -->
+          <div class="w-full rounded-xl overflow-hidden border border-gold-400/40 bg-pine-900 shadow-md">
+            <img
+              id="next-location-image"
+              src=""
+              alt="次の謎がある場所の写真"
+              class="w-full h-auto block object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- フッター -->
+    <footer class="text-center text-cream-200/60 text-xs pb-4">
+      Merry Christmas — Santa's Secret Game
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 【設定エリア】本番用の画像URL・正解はここを差し替えてください
+    // =========================================================================
+
+    const QUIZ_IMAGE_URL = "./images/q1.jpg";
+    const CORRECT_ANSWERS = ["タッチ", "Touch", "touch"];
+    const NEXT_LOCATION_IMAGE_URL = "./images/next1.jpg";
+
+    // =========================================================================
+    // 以下、画面制御ロジック（通常は編集不要です）
+    // =========================================================================
+
+    function setImageWithFallback(imgElement, url, fallbackText, bgHex, textHex) {
+      imgElement.src = url;
+      imgElement.onerror = () => {
+        imgElement.onerror = null;
+        imgElement.src = `https://placehold.co/600x400/${bgHex}/${textHex}?text=${encodeURIComponent(fallbackText)}`;
+      };
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const quizImageEl = document.getElementById("quiz-image");
+      const nextLocationImageEl = document.getElementById("next-location-image");
+      const answerForm = document.getElementById("answer-form");
+      const answerInput = document.getElementById("answer-input");
+      const inputWrapper = document.getElementById("input-wrapper");
+      const resultArea = document.getElementById("result-area");
+      const errorBox = document.getElementById("error-box");
+      const successBox = document.getElementById("success-box");
+
+      setImageWithFallback(quizImageEl, QUIZ_IMAGE_URL, "NAZO IMAGE", "f7f2e7", "143829");
+      setImageWithFallback(nextLocationImageEl, NEXT_LOCATION_IMAGE_URL, "NEXT PHOTO", "143829", "dfc07a");
+
+      answerForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const userAnswer = answerInput.value.trim();
+
+        resultArea.classList.remove("hidden");
+        errorBox.classList.add("hidden");
+        successBox.classList.add("hidden");
+
+        if (CORRECT_ANSWERS.includes(userAnswer)) {
+          successBox.classList.remove("hidden");
+          successBox.classList.remove("animate-fade-slide-up");
+          void successBox.offsetWidth;
+          successBox.classList.add("animate-fade-slide-up");
+
+          answerInput.classList.remove("border-berry-600");
+          answerInput.classList.add("border-gold-600");
+
+          setTimeout(() => {
+            successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 120);
+        } else {
+          errorBox.classList.remove("hidden");
+          errorBox.classList.remove("animate-fade-slide-up");
+          void errorBox.offsetWidth;
+          errorBox.classList.add("animate-fade-slide-up");
+
+          inputWrapper.classList.remove("animate-shake");
+          void inputWrapper.offsetWidth;
+          inputWrapper.classList.add("animate-shake");
+
+          answerInput.focus();
+          answerInput.select();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

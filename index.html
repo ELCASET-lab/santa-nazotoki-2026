@@ -1,320 +1,264 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>謎解きサンタ</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: 落ち着いた明朝体＆視認性の高いゴシック体 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            pine: {
-              900: '#0d261c',
-              800: '#143829',
-              700: '#1e4d3a',
-            },
-            cream: {
-              50: '#fdfbf7',
-              100: '#f7f2e7',
-              200: '#ece3cf',
-            },
-            gold: {
-              400: '#dfc07a',
-              500: '#c9a24b',
-              600: '#a88435',
-            },
-            berry: {
-              600: '#a63434',
-              700: '#8a2828',
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
-            serif: ['Noto Serif JP', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>謎解きサンタ 第1問</title>
   <style>
-    /* 背景にさりげない雪の粒と深みのあるグラデーション */
+    :root {
+      --bg-green: #0f3b2c;
+      --bg-green-dark: #09241b;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --cream: #fffdf5;
+      --red: #b22222;
+      --text-dark: #1f2924;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      background: radial-gradient(circle at top, #1e4d3a 0%, #143829 50%, #0d261c 100%);
+      margin: 0;
       min-height: 100vh;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #17543f 0%, var(--bg-green) 55%, var(--bg-green-dark) 100%);
+      color: var(--cream);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 16px 40px;
     }
 
-    /* 正方形の入力ボックス（答えのヒントと関連） */
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 253, 245, 0.97);
+      color: var(--text-dark);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 18px 26px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--bg-green);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--bg-green);
+    }
+
+    .quiz-image-wrap {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: #f3f0e6;
+      margin-bottom: 20px;
+    }
+
+    .quiz-image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .answer-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--bg-green);
+      margin-bottom: 12px;
+    }
+
+    /* △：黒く太い枠線・角丸なしの正方形テキストボックス */
     .square-input {
+      width: 185px;
       aspect-ratio: 1 / 1;
-      width: 148px;
-      height: 148px;
+      border-radius: 0;
+      border: 5px solid #111111;
+      background: #ffffff;
+      color: #111111;
+      font-size: 1.45rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 18px;
+      display: block;
+      margin: 0 auto 18px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* 結果表示時のフェードインアニメーション */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .animate-fade-slide-up {
-      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .square-input:focus {
+      border-color: #000000;
+      box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.2);
     }
 
-    /* 不正解時のやさしい揺れアニメーション */
-    @keyframes gentleShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
+    .btn {
+      width: 100%;
+      max-width: 260px;
+      background: linear-gradient(135deg, #c9a227, #e4c766);
+      color: #162e24;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 59, 44, 0.22);
     }
-    .animate-shake {
-      animation: gentleShake 0.4s ease-in-out;
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .error-msg {
+      color: var(--red);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 12px;
+      min-height: 1.2em;
+    }
+
+    .result-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .result-section.show {
+      display: block;
+    }
+
+    .clear-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--red);
+      margin: 6px 0 8px;
+    }
+
+    .result-text {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      margin: 0 0 14px;
+    }
+
+    .next-photo-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      margin-bottom: 14px;
+      background: #f3f0e6;
+    }
+
+    .next-photo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .sub-link {
+      display: inline-block;
+      color: var(--bg-green);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="text-cream-50 antialiased flex flex-col items-center justify-start py-6 px-4 sm:py-10">
+<body>
+  <main class="card">
+    <div id="quiz-section">
+      <div class="badge">NAZOTOKI SANTA 2026</div>
+      <h1>第1問：△の謎</h1>
 
-  <!-- メインコンテナ（スマホ縦画面で見やすい最大幅420px） -->
-  <main class="w-full max-w-[420px] flex flex-col gap-5">
-
-    <!-- 1. タイトルヘッダー -->
-    <header class="text-center pt-2 pb-1">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pine-800/80 border border-gold-500/40 text-gold-400 text-xs tracking-widest mb-3">
-        <!-- さりげない星アイコン -->
-        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4L12 16.8 5.7 21.4 8 14 2 9.4h7.4L12 2z"/>
-        </svg>
-        <span>CHRISTMAS MYSTERY</span>
-        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4L12 16.8 5.7 21.4 8 14 2 9.4h7.4L12 2z"/>
-        </svg>
-      </div>
-      <h1 class="font-serif text-3xl font-bold tracking-wider text-cream-50 drop-shadow-sm">
-        謎解きサンタ
-      </h1>
-      <div class="w-16 h-[2px] bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-3"></div>
-    </header>
-
-    <!-- メインカード（クリームホワイトの上品な台紙） -->
-    <section class="bg-cream-50 text-pine-900 rounded-3xl shadow-2xl border border-gold-500/30 p-5 sm:p-6 flex flex-col items-center gap-5">
-
-      <!-- 2. 謎の画像エリア -->
-      <div class="w-full">
-        <div class="flex items-center justify-between mb-2 px-1">
-          <span class="text-xs font-semibold tracking-wider text-pine-700 uppercase">Question</span>
-          <span class="text-xs text-pine-700/70">下の画像を見て答えよう</span>
-        </div>
-        <div class="w-full rounded-2xl overflow-hidden bg-cream-100 border border-cream-200 shadow-inner">
-          <img
-            id="quiz-image"
-            src=""
-            alt="謎の問題画像"
-            class="w-full h-auto block object-cover"
-          />
-        </div>
+      <div class="quiz-image-wrap">
+        <img id="quiz-image" src="" alt="第1問の問題画像">
       </div>
 
-      <!-- 3. 回答入力エリア（正方形のテキストボックス）＆ 4. 送信ボタン -->
-      <form id="answer-form" class="w-full flex flex-col items-center gap-4 pt-1" novalidate>
-        <label for="answer-input" class="text-xs font-medium text-pine-800/80 tracking-wide">
-          こたえを入力してね
-        </label>
-
-        <!-- 正方形の入力ボックス -->
-        <div id="input-wrapper" class="relative flex items-center justify-center">
-          <input
-            id="answer-input"
-            type="text"
-            inputmode="text"
-            autocomplete="off"
-            placeholder="？"
-            aria-label="謎の答え"
-            class="square-input rounded-2xl bg-white border-2 border-gold-500/60 focus:border-gold-600 focus:ring-4 focus:ring-gold-400/25 outline-none text-center text-2xl sm:text-3xl font-bold text-pine-900 placeholder:text-cream-200 shadow-md transition-all duration-200"
-          />
-        </div>
-
-        <!-- 送信ボタン -->
-        <button
-          id="submit-btn"
-          type="submit"
-          class="w-full max-w-[260px] py-3.5 px-6 rounded-full bg-gradient-to-b from-berry-600 to-berry-700 hover:from-berry-600 hover:to-berry-600 active:scale-[0.98] text-cream-50 font-bold text-base tracking-widest shadow-lg border border-gold-400/40 transition-all duration-150 cursor-pointer"
+      <p class="answer-label">答えを入力しよう</p>
+      <form id="answer-form" autocomplete="off">
+        <input
+          id="answer-input"
+          class="square-input"
+          type="text"
+          placeholder="？"
+          inputmode="text"
+          required
         >
-          送信する
-        </button>
+        <button type="submit" class="btn">送信する</button>
       </form>
+      <div id="error-msg" class="error-msg"></div>
+    </div>
 
-      <!-- 5. 判定結果表示エリア -->
-      <div id="result-area" class="w-full hidden" aria-live="polite">
-        <!-- 不正解メッセージ -->
-        <div
-          id="error-box"
-          class="hidden w-full rounded-2xl bg-berry-600/10 border border-berry-600/30 p-4 text-center"
-        >
-          <p class="text-sm font-semibold text-berry-700">
-            ちがうみたい…もういちど考えてみよう！
-          </p>
-        </div>
+    <div id="result-section" class="result-section">
+      <div class="badge">STAGE 1 CLEAR!</div>
+      <div class="clear-title">正解！ △＝「Touch」</div>
+      <p class="result-text">
+        次は下の写真の場所を調べてみよう。<br>
+        2問目のQRコードが見つかるよ！
+      </p>
 
-        <!-- 正解エリア -->
-        <div
-          id="success-box"
-          class="hidden w-full rounded-2xl bg-pine-800 text-cream-50 p-5 border border-gold-400/50 shadow-inner flex flex-col items-center gap-4 text-center"
-        >
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-400 text-xs font-bold tracking-widest">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
-            </svg>
-            <span>CLEAR!</span>
-          </div>
-
-          <p class="font-serif text-lg font-bold text-gold-400 leading-snug">
-            正解！<br />次の謎はこの写真にあるよ！
-          </p>
-
-          <!-- 次の場所の写真 -->
-          <div class="w-full rounded-xl overflow-hidden border border-gold-400/40 bg-pine-900 shadow-md">
-            <img
-              id="next-location-image"
-              src=""
-              alt="次の謎がある場所の写真"
-              class="w-full h-auto block object-cover"
-            />
-          </div>
-
-          <!-- 別の写真リンクを開くボタン（Googleドライブ等へ飛ぶリンク用） -->
-          <a
-            id="next-location-link"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full py-3 px-4 rounded-full bg-gold-500 hover:bg-gold-400 active:scale-[0.98] text-pine-900 font-bold text-sm tracking-wide shadow-md transition-all duration-150 inline-flex items-center justify-center gap-2"
-          >
-            <span>写真を大きく開く</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5h4M5 5v14h14v-4"/>
-            </svg>
-          </a>
-        </div>
+      <div class="next-photo-wrap">
+        <img id="next-image" src="" alt="次の場所の写真">
       </div>
 
-    </section>
-
-    <!-- フッター -->
-    <footer class="text-center text-cream-200/60 text-xs pb-4">
-      Merry Christmas — Santa's Secret Game
-    </footer>
-
+      <a id="next-link" class="sub-link" href="" target="_blank" rel="noopener noreferrer">写真を大きく開く</a>
+    </div>
   </main>
 
   <script>
-    // =========================================================================
-    // 【設定エリア】本番用の画像URL・正解・リンク先はここを差し替えてください
-    // =========================================================================
-
-    // 1. 謎（問題）の画像URL（Googleドライブの直リンクURL等）
+    // ===== ここを書き換えて調整 =====
     const QUIZ_IMAGE_URL = "./images/q1.jpg";
-
-    // 2. 正解として判定する文字列のリスト（前後の空白は自動で除去されます）
     const CORRECT_ANSWERS = ["タッチ", "Touch", "touch"];
-
-    // 3. 正解後に表示する「家の次の場所」の写真URL（Googleドライブの直リンクURL等）
     const NEXT_LOCATION_IMAGE_URL = "./images/next1.jpg";
+    const NEXT_LOCATION_LINK_URL = "";
+    // =================================
 
-    // 4. 「写真を大きく開く」ボタンのリンク先URL（Googleドライブの共有リンク等）
-    //    ボタンを非表示にしたい場合は空文字 "" にしてください
-    const NEXT_LOCATION_LINK_URL = "https://drive.google.com/";
+    document.getElementById("quiz-image").src = QUIZ_IMAGE_URL;
+    document.getElementById("next-image").src = NEXT_LOCATION_IMAGE_URL;
 
-    // =========================================================================
-    // 以下、画面制御ロジック（通常は編集不要です）
-    // =========================================================================
-
-    // 画像読み込み失敗時のフォールバック
-    function setImageWithFallback(imgElement, url, fallbackText, bgHex, textHex) {
-      imgElement.src = url;
-      imgElement.onerror = () => {
-        imgElement.onerror = null;
-        imgElement.src = `https://placehold.co/600x400/${bgHex}/${textHex}?text=${encodeURIComponent(fallbackText)}`;
-      };
+    const nextLink = document.getElementById("next-link");
+    if (NEXT_LOCATION_LINK_URL) {
+      nextLink.href = NEXT_LOCATION_LINK_URL;
+    } else {
+      nextLink.style.display = "none";
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      const quizImageEl = document.getElementById("quiz-image");
-      const nextLocationImageEl = document.getElementById("next-location-image");
-      const nextLocationLinkEl = document.getElementById("next-location-link");
-      const answerForm = document.getElementById("answer-form");
-      const answerInput = document.getElementById("answer-input");
-      const inputWrapper = document.getElementById("input-wrapper");
-      const resultArea = document.getElementById("result-area");
-      const errorBox = document.getElementById("error-box");
-      const successBox = document.getElementById("success-box");
+    document.getElementById("answer-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = document.getElementById("answer-input").value.trim();
+      const normalized = raw.replace(/\s+/g, "").toLowerCase();
+      const isCorrect = CORRECT_ANSWERS.some(
+        (ans) => ans.replace(/\s+/g, "").toLowerCase() === normalized
+      );
 
-      // 初期画像のセット
-      setImageWithFallback(quizImageEl, QUIZ_IMAGE_URL, "NAZO IMAGE", "f7f2e7", "143829");
-      setImageWithFallback(nextLocationImageEl, NEXT_LOCATION_IMAGE_URL, "NEXT PHOTO", "143829", "dfc07a");
-
-      // 外部リンクボタンの設定（空文字なら非表示）
-      if (NEXT_LOCATION_LINK_URL && NEXT_LOCATION_LINK_URL.trim() !== "") {
-        nextLocationLinkEl.href = NEXT_LOCATION_LINK_URL;
+      const errorMsg = document.getElementById("error-msg");
+      if (isCorrect) {
+        errorMsg.textContent = "";
+        document.getElementById("quiz-section").style.display = "none";
+        document.getElementById("result-section").classList.add("show");
       } else {
-        nextLocationLinkEl.classList.add("hidden");
+        errorMsg.textContent = "おしい！もう一度よく考えてみてね。";
       }
-
-      // フォーム送信時の判定処理
-      answerForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        const userAnswer = answerInput.value.trim();
-
-        // 結果エリアを表示状態に
-        resultArea.classList.remove("hidden");
-        errorBox.classList.add("hidden");
-        successBox.classList.add("hidden");
-
-        // 正解判定（前後の空白をトリムした状態で完全一致チェック）
-        if (CORRECT_ANSWERS.includes(userAnswer)) {
-          // 正解！
-          successBox.classList.remove("hidden");
-          successBox.classList.remove("animate-fade-slide-up");
-          void successBox.offsetWidth; // アニメーション再発火用
-          successBox.classList.add("animate-fade-slide-up");
-
-          // 入力欄のスタイルをゴールドに強調
-          answerInput.classList.remove("border-berry-600");
-          answerInput.classList.add("border-gold-600");
-
-          // スマホ画面で正解エリアが見える位置へスムーズスクロール
-          setTimeout(() => {
-            successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }, 120);
-        } else {
-          // 不正解
-          errorBox.classList.remove("hidden");
-          errorBox.classList.remove("animate-fade-slide-up");
-          void errorBox.offsetWidth;
-          errorBox.classList.add("animate-fade-slide-up");
-
-          // 正方形の入力ボックスをやさしく揺らす
-          inputWrapper.classList.remove("animate-shake");
-          void inputWrapper.offsetWidth;
-          inputWrapper.classList.add("animate-shake");
-
-          answerInput.focus();
-          answerInput.select();
-        }
-      });
     });
   </script>
 </body>
